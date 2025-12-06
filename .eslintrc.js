@@ -2,6 +2,7 @@ module.exports = {
   env: {
     node: true,
     es2020: true,
+    jest: true,
   },
   extends: [
     'eslint:recommended',
@@ -15,5 +16,6 @@ module.exports = {
   plugins: ['@typescript-eslint'],
   rules: {
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    '@typescript-eslint/no-explicit-any': 'off',
   },
 };
