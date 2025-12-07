@@ -27,13 +27,38 @@ A clean API starter template with authentication, RBAC, validation, logging, rat
 
 1. Clone the repository
 2. Install dependencies: `npm install`
-3. Set up environment: `cp .env.example .env` and update values
-4. Set up database: `npm run prisma:migrate`
-5. Start development server: `npm run dev`
+3. Set up database: `docker-compose up -d` (for local Postgres)
+4. Set up environment: `cp .env.example .env` and update values
+5. Run Prisma migrations: `npm run prisma:migrate`
+6. Generate Prisma client: `npm run prisma:generate`
+7. Start development server: `npm run dev`
 
 ## API Documentation
 
 Visit `/docs` for Swagger UI.
+
+### Authentication
+
+- **POST /v1/auth/signup** - Register a new user
+- **POST /v1/auth/login** - Login and get tokens
+- **POST /v1/auth/refresh** - Refresh access token
+- **POST /v1/auth/logout** - Logout and revoke token
+- **GET /v1/me** - Get current user info (requires auth)
+
+### Projects
+
+- **POST /v1/projects** - Create a project
+- **GET /v1/projects** - List user's projects
+- **GET /v1/projects/:id** - Get project details
+- **PATCH /v1/projects/:id** - Update project
+- **DELETE /v1/projects/:id** - Delete project
+- **POST /v1/projects/:id/tasks** - Create task in project
+- **PATCH /v1/tasks/:id** - Update task
+- **DELETE /v1/tasks/:id** - Delete task
+
+### Admin
+
+- **GET /v1/admin/users** - List all users (ADMIN only)
 
 ## Scripts
 
