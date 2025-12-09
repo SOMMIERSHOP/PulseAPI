@@ -19,6 +19,7 @@ export async function buildApp() {
   });
 
   // Register plugins here
+  await app.register(import('./plugins/swagger'));
   await app.register(import('./plugins/request-id'));
   await app.register(import('./plugins/rate-limit'));
   await app.register(import('./plugins/database'));
