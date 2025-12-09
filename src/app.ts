@@ -8,12 +8,13 @@ export async function buildApp() {
       serializers: {
         req: (req) => ({
           method: req.method,
-          url: req.url,
+          url: req.url.replace(/\/v1\/auth\/[^/]+/, '/v1/auth/**'), // Redact auth paths
           hostname: req.hostname,
           remoteAddress: req.ip,
           remotePort: req.connection?.remotePort,
         }),
       },
+      redact: ['req.headers.authorization', 'req.body.password', 'req.body.refreshToken'],
     },
   });
 
