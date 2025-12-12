@@ -21,6 +21,7 @@ export async function buildApp() {
   await app.register(import('./plugins/request-id'));
   await app.register(import('./plugins/database'));
   await app.register(import('./modules/auth'));
+  await app.register(import('./modules/admin'));
 
   // Error handler
   app.setErrorHandler(async (error, request, reply) => {
