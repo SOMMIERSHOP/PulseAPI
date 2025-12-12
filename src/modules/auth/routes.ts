@@ -2,6 +2,7 @@ import { FastifyInstance } from 'fastify';
 import { hashPassword, verifyPassword, generateAccessToken, generateRefreshToken, verifyToken } from '../../lib/auth';
 import { signupSchema, loginSchema, refreshSchema, logoutSchema } from '../../lib/schemas';
 import { AppError } from '../../lib/errors';
+import { requireAuth } from '../../lib/auth-middleware';
 
 export default async function authRoutes(app: FastifyInstance) {
   app.post('/v1/auth/signup', { schema: signupSchema }, async (request, reply) => {
@@ -119,12 +120,11 @@ export default async function authRoutes(app: FastifyInstance) {
     return { message: 'Logged out successfully' };
   });
 
-  app.get('/v1/me', async (request, reply) => {
-    const user = request.user as any; // From auth middleware
+  app.get('/v1/me', { preHandler: requireAuth }, async (request, reply) => {
     return {
-      id: user.id,
-      email: user.email,
-      roles: user.roles,
+      id: request.user!.id,
+      email: request.user!.email,
+      roles: request.user!.roles,
     };
   });
 }
