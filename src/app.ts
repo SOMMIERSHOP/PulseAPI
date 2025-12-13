@@ -18,6 +18,7 @@ export async function buildApp() {
   });
 
   // Register plugins here
+  await app.register(import('./plugins/request-id'));
   await app.register(import('./plugins/database'));
   await app.register(import('./modules/auth'));
 
