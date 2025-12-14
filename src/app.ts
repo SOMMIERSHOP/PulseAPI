@@ -21,6 +21,12 @@ export async function buildApp() {
   await app.register(import('./plugins/database'));
   await app.register(import('./modules/auth'));
 
+  // Error handler
+  app.setErrorHandler(async (error, request, reply) => {
+    const { handleError } = await import('./lib/errors');
+    return handleError(reply, error, request.id);
+  });
+
   // Health routes
   app.get('/healthz', async () => ({ status: 'ok' }));
 
