@@ -19,6 +19,7 @@ export async function buildApp() {
 
   // Register plugins here
   await app.register(import('./plugins/database'));
+  await app.register(import('./modules/auth'));
 
   // Health routes
   app.get('/healthz', async () => ({ status: 'ok' }));
