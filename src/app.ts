@@ -18,11 +18,20 @@ export async function buildApp() {
   });
 
   // Register plugins here
+  await app.register(import('./plugins/database'));
 
   // Health routes
   app.get('/healthz', async () => ({ status: 'ok' }));
 
-  app.get('/readyz', async () => ({ status: 'ok' }));
+  app.get('/readyz', async (request) => {
+    try {
+      await request.server.prisma.$queryRaw`SELECT 1`;
+      return { status: 'ok' };
+    } catch (error) {
+      request.server.log.error(error);
+      return { status: 'error', message: 'Database not ready' };
+    }
+  });
 
   return app;
 }
